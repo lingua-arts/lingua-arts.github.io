@@ -1,41 +1,45 @@
+media:
+  input: assets/images
+  output: /assets/images
+
 content:
-  - name: docs
-    label: Documentation
-    type: collection
-    path: docs/_docs
-  - name: drafts
-    label: Drafts
-    type: collection
-    path: docs/_drafts
-  - name: pages
-    label: Pages
-    type: collection
-    path: docs/_pages
   - name: posts
     label: Posts
     type: collection
-    path: docs/_posts
-  - name: pets
-    label: Pets
-    type: collection
-    path: docs/_pets
+    path: _posts
+    filename: "{year}-{month}-{day}-{fields.title}.md"
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: categories
+        label: Category
+        type: string
+      - name: body
+        label: Body
+        type: rich-text
+
   - name: portfolio
     label: Portfolio
     type: collection
-    path: docs/_portfolio
-  - name: recipes
-    label: Recipes
-    type: collection
-    path: docs/_recipes
-  - name: authors
-    label: Authors
-    type: file
-    path: docs/_data/authors.yml
-  - name: navigation
-    label: Navigation
-    type: file
-    path: docs/_data/navigation.yml
-  - name: theme
-    label: Theme Data
-    type: file
-    path: docs/_data/theme.yml
+    path: _portfolio
+    filename: "{fields.title}.md"
+    fields:
+      - name: title
+        label: Project Title
+        type: string
+        required: true
+      - name: excerpt
+        label: Short Summary
+        type: string
+      - name: header
+        label: Cover Image
+        type: image
+      - name: body
+        label: Project Description & Photos
+        type: rich-text
